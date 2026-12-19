@@ -1,0 +1,126 @@
+/* This site's own styles. They're apart from styles.css because the shadcn CLI rewrites that one. */
+html {
+	color-scheme: light;
+	scroll-behavior: smooth;
+}
+
+html.dark {
+	color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+@theme inline {
+	--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility shell {
+	width: min(90rem, 100% - 2rem);
+	margin-inline: auto;
+
+	@media (width >= 48rem) {
+		width: min(90rem, 100% - 5rem);
+	}
+}
+
+/*
+ * The grid's photos are dealt onto the page one by one, and tilt when pointed at. These use rotate,
+ * scale and translate, as the gallery moves its tiles with transform. The durations are 0 with
+ * reduced motion, so the delays are made from them too.
+ */
+@keyframes deal {
+	from {
+		opacity: 0;
+		translate: 0 4rem;
+		rotate: var(--lean);
+		scale: 0.85;
+	}
+}
+
+.prints li {
+	--lean: 7deg;
+	--tilt: 1.25deg;
+
+	&:nth-child(even) {
+		--lean: -7deg;
+		--tilt: -1.25deg;
+	}
+
+	&:hover {
+		z-index: 1;
+	}
+
+	> button {
+		transition:
+			rotate var(--duration-slow) var(--ease-spring),
+			scale var(--duration-slow) var(--ease-spring);
+
+		&:active {
+			scale: 0.97;
+		}
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.prints li > button:hover:not(:active) {
+		rotate: var(--tilt);
+		scale: 1.03;
+	}
+}
+
+.prints-dealt li > button {
+	animation: deal calc(var(--duration-slow) * 2) var(--ease-spring) backwards;
+	animation-delay: calc(var(--duration-instant) * 0.6 * var(--place, 12));
+}
+
+@layer base {
+	.prints-dealt li {
+		&:nth-child(1) {
+			--place: 0;
+		}
+		&:nth-child(2) {
+			--place: 1;
+		}
+		&:nth-child(3) {
+			--place: 2;
+		}
+		&:nth-child(4) {
+			--place: 3;
+		}
+		&:nth-child(5) {
+			--place: 4;
+		}
+		&:nth-child(6) {
+			--place: 5;
+		}
+		&:nth-child(7) {
+			--place: 6;
+		}
+		&:nth-child(8) {
+			--place: 7;
+		}
+		&:nth-child(9) {
+			--place: 8;
+		}
+		&:nth-child(10) {
+			--place: 9;
+		}
+		&:nth-child(11) {
+			--place: 10;
+		}
+		&:nth-child(12) {
+			--place: 11;
+		}
+	}
+}
+
+/* The new theme spreads out from its button: ThemeToggle animates the circle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
